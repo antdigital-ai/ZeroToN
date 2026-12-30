@@ -1,13 +1,5 @@
 <p align="center"><img src="assets/zeroton/zeroton.svg" alt="ZeroToN" width="395"></p>
 
-<p align="center">
-  <strong>LingDT-Decision-Fast-1.1</strong><br>
-  <a href="https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1"><img alt="Hugging Face" src="https://img.shields.io/badge/Hugging_Face-E6B422?style=flat-square&amp;logo=huggingface&amp;logoColor=white"></a>
-  <a href="https://www.modelscope.cn/collections/antdigital/LingDT-Decision-Fast-11"><img alt="ModelScope" src="https://img.shields.io/badge/ModelScope-624AFF?style=flat-square&amp;logo=modelscope&amp;logoColor=white"></a>
-  <a href="https://openrouter.ai/antdigital"><img alt="OpenRouter · Ant Digital" src="https://img.shields.io/badge/OpenRouter-Ant_Digital-242424?style=flat-square&amp;logo=openrouter&amp;logoColor=white"></a>
-  <a href="https://maas.antdigital.com/models/modelservice-1795057387430001240"><img alt="DTMaaS" src="https://img.shields.io/badge/DTMaaS-1562DD?style=flat-square"></a>
-</p>
-
 <p align="center"><a href="./README.md">English</a> · 简体中文 · <a href="https://huggingface.co/datasets/antdigital-ai/ZeroToN">Hugging Face</a></p>
 
 **给定一组候选项，哪些符合要求？可能一个也没有，也可能有多个。**
@@ -121,7 +113,7 @@ print(inputs["choices"][:3])
 | 2 | [pplx-decider-v1.1-27b](https://huggingface.co/perplexity-ai/pplx-decider-v1.1-27b) | **65.29** | 71.98 |
 | 3 | [StartLux-Decision-v1-27B](https://github.com/StartLuxLabs/StartLux-Decision/blob/main/v1/README.md) | **64.27** | 71.10 |
 | 4 | [Qwen3.8-Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) | **59.91** | 68.53 |
-| 5 | [LingDT-Decision-Fast-1.1](https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1) (总参数 7.9B，每个 token 约激活 1.3B) | **59.80** | 78.01 |
+| 5 | [LingDT-Decision-Fast-1.1](https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1) (总参数 7.9B，每个 token 约激活 1.3B)<br><a href="https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1"><img height="16" alt="Hugging Face" src="https://img.shields.io/badge/Hugging_Face-E6B422?style=flat-square&amp;logo=huggingface&amp;logoColor=white"></a> <a href="https://www.modelscope.cn/collections/antdigital/LingDT-Decision-Fast-11"><img height="16" alt="ModelScope" src="https://img.shields.io/badge/ModelScope-624AFF?style=flat-square&amp;logo=modelscope&amp;logoColor=white"></a> <a href="https://openrouter.ai/antdigital"><img height="16" alt="OpenRouter · Ant Digital" src="https://img.shields.io/badge/OpenRouter-Ant_Digital-242424?style=flat-square&amp;logo=openrouter&amp;logoColor=white"></a> <a href="https://maas.antdigital.com/models/modelservice-1795057387430001240"><img height="16" alt="DTMaaS" src="https://img.shields.io/badge/DTMaaS-1562DD?style=flat-square"></a> | **59.80** | 78.01 |
 | 6 | [Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B) | **55.92** | 63.33 |
 | 7 | [d3-mini](https://huggingface.co/vllm-sr/d3-mini) | **54.39** | 60.02 |
 | 8 | [h2o-lightning-4b](https://huggingface.co/h2oai/h2o-lightning-4b) | **47.94** | 48.55 |
