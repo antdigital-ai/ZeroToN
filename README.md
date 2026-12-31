@@ -8,26 +8,24 @@ The [dataset](evaluation/questions.jsonl.gz) contains **18,501 questions from 20
 
 ## Leaderboard
 
-The leaderboard ranks **16 configurations across 15 models** by **MN Macro SetEM**. This metric averages exact-match accuracy across the 13 nonempty [M/N groups](#dataset-distribution), giving each group equal weight. All scores are percentages.
+The leaderboard ranks **16 configurations across 13 models** by **MN Macro SetEM**. This metric averages exact-match accuracy across the 13 nonempty [M/N groups](#dataset-distribution), giving each group equal weight. All scores are percentages.
 
-| Rank | Model | Interface | MN Macro SetEM | MN Macro F1 | Dom-Macro SetEM | Dom-Macro F1 | Micro SetEM | Micro F1 |
+| 排名 | 模型 | 接口 | MN Macro SetEM | MN Macro F1 | Dom-Macro SetEM | Dom-Macro F1 | Micro SetEM | Micro F1 |
 | ---: | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | LingDT-Decision-27B | Multi-choice | **53.80** | **81.92** | **59.96** | **84.21** | 64.36 | **84.35** |
-| 2 | LingDT-Decision-4B | Multi-choice | 53.15 | 81.32 | 55.62 | 82.70 | 64.74 | 83.90 |
-| 3 | [LingDT-Decision-Fast-1.1](https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1)<br><a href="https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1"><img height="16" alt="Hugging Face" src="https://img.shields.io/badge/Hugging_Face-E6B422?style=flat-square&amp;logo=huggingface&amp;logoColor=white"></a> <a href="https://www.modelscope.cn/collections/antdigital/LingDT-Decision-Fast-11"><img height="16" alt="ModelScope" src="https://img.shields.io/badge/ModelScope-624AFF?style=flat-square&amp;logo=modelscope&amp;logoColor=white"></a> <a href="https://openrouter.ai/antdigital"><img height="16" alt="OpenRouter · Ant Digital" src="https://img.shields.io/badge/OpenRouter-Ant_Digital-242424?style=flat-square&amp;logo=openrouter&amp;logoColor=white"></a> <a href="https://maas.antdigital.com/models/modelservice-1795057387430001240"><img height="16" alt="DTMaaS" src="https://img.shields.io/badge/DTMaaS-1562DD?style=flat-square"></a> | Multi-choice | 52.90 | 78.28 | 53.81 | 81.62 | **65.23** | 83.69 |
-| 4 | [LingDT-Decision-Fast-1.1](https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1) | Noul | 43.40 | 77.49 | 42.06 | 77.24 | 51.37 | 77.59 |
-| 5 | [Cloudflare Clef-27B](https://huggingface.co/Cloudflare/clef) | Noul | 43.39 | 74.98 | 51.42 | 77.42 | 47.59 | 74.71 |
-| 6 | [StartLux-27B](https://github.com/StartLuxLabs/StartLux-Decision/blob/main/v1/README.md) | Noul | 34.71 | 70.94 | 43.95 | 74.35 | 36.16 | 69.42 |
-| 7 | [d3-27B](https://huggingface.co/vllm-sr/d3) | Noul | 33.43 | 71.49 | 44.66 | 75.43 | 35.82 | 70.09 |
-| 8 | [PPLX-27B](https://huggingface.co/perplexity-ai/pplx-decider-v1.1-27b) | Noul | 31.85 | 69.30 | 43.38 | 73.93 | 34.06 | 67.49 |
-| 9 | [d3-mini-4B](https://huggingface.co/vllm-sr/d3-mini) | Noul | 27.60 | 66.57 | 36.25 | 70.92 | 28.93 | 65.01 |
-| 10 | [H2O-4B](https://huggingface.co/h2oai/h2o-lightning-4b) | Noul | 25.46 | 61.36 | 30.55 | 66.28 | 25.64 | 60.86 |
-| 11 | [SII-Decision-27B](https://huggingface.co/jylin001206/SII-Decision-27B-Full) | Noul | 25.03 | 63.49 | 35.60 | 69.96 | 24.94 | 61.58 |
-| 12 | [Kev-9B](https://huggingface.co/jaredpalmer/kev-9b) | Noul | 25.01 | 63.13 | 28.81 | 66.53 | 24.58 | 60.85 |
-| 13 | [OpenJev-27B-v1.1](https://huggingface.co/ZefanCai/Open-Jev-27B-v1.1) | Noul | 23.45 | 44.21 | 27.50 | 45.94 | 21.50 | 39.34 |
-| 14 | [OpenJev-9B](https://huggingface.co/ZefanCai/Open-Jev-9B) | Noul | 23.42 | 52.12 | 26.35 | 56.75 | 23.72 | 51.57 |
-| 15 | [NeoHorse-4B](https://huggingface.co/TokenRhythm/NeoHorse-Jev-4B) | Noul | 22.09 | 60.18 | 25.67 | 64.32 | 22.08 | 58.87 |
-| 16 | [SII-Decision-4B](https://huggingface.co/jylin001206/SII-Decision-4B-Full) | Noul | 20.11 | 57.85 | 25.46 | 63.76 | 19.05 | 55.21 |
+| 1 | [LingDT-Decision-Fast-1.1](https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1)<br><a href="https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1"><img height="16" alt="Hugging Face" src="https://img.shields.io/badge/Hugging_Face-E6B422?style=flat-square&amp;logo=huggingface&amp;logoColor=white"></a> <a href="https://www.modelscope.cn/collections/antdigital/LingDT-Decision-Fast-11"><img height="16" alt="ModelScope" src="https://img.shields.io/badge/ModelScope-624AFF?style=flat-square&amp;logo=modelscope&amp;logoColor=white"></a> <a href="https://openrouter.ai/antdigital"><img height="16" alt="OpenRouter · Ant Digital" src="https://img.shields.io/badge/OpenRouter-Ant_Digital-242424?style=flat-square&amp;logo=openrouter&amp;logoColor=white"></a> <a href="https://maas.antdigital.com/models/modelservice-1795057387430001240"><img height="16" alt="DTMaaS" src="https://img.shields.io/badge/DTMaaS-1562DD?style=flat-square"></a> | Multi-choice | 52.90 | 78.28 | 53.81 | 81.62 | **65.23** | 83.69 |
+| 2 | [LingDT-Decision-Fast-1.1](https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1) | Noul | 43.40 | 77.49 | 42.06 | 77.24 | 51.37 | 77.59 |
+| 3 | [Cloudflare Clef-27B](https://huggingface.co/Cloudflare/clef) | Noul | 43.39 | 74.98 | 51.42 | 77.42 | 47.59 | 74.71 |
+| 4 | [StartLux-27B](https://github.com/StartLuxLabs/StartLux-Decision/blob/main/v1/README.md) | Noul | 34.71 | 70.94 | 43.95 | 74.35 | 36.16 | 69.42 |
+| 5 | [d3-27B](https://huggingface.co/vllm-sr/d3) | Noul | 33.43 | 71.49 | 44.66 | 75.43 | 35.82 | 70.09 |
+| 6 | [PPLX-27B](https://huggingface.co/perplexity-ai/pplx-decider-v1.1-27b) | Noul | 31.85 | 69.30 | 43.38 | 73.93 | 34.06 | 67.49 |
+| 7 | [d3-mini-4B](https://huggingface.co/vllm-sr/d3-mini) | Noul | 27.60 | 66.57 | 36.25 | 70.92 | 28.93 | 65.01 |
+| 8 | [H2O-4B](https://huggingface.co/h2oai/h2o-lightning-4b) | Noul | 25.46 | 61.36 | 30.55 | 66.28 | 25.64 | 60.86 |
+| 9 | [SII-Decision-27B](https://huggingface.co/jylin001206/SII-Decision-27B-Full) | Noul | 25.03 | 63.49 | 35.60 | 69.96 | 24.94 | 61.58 |
+| 10 | [Kev-9B](https://huggingface.co/jaredpalmer/kev-9b) | Noul | 25.01 | 63.13 | 28.81 | 66.53 | 24.58 | 60.85 |
+| 11 | [OpenJev-27B-v1.1](https://huggingface.co/ZefanCai/Open-Jev-27B-v1.1) | Noul | 23.45 | 44.21 | 27.50 | 45.94 | 21.50 | 39.34 |
+| 12 | [OpenJev-9B](https://huggingface.co/ZefanCai/Open-Jev-9B) | Noul | 23.42 | 52.12 | 26.35 | 56.75 | 23.72 | 51.57 |
+| 13 | [NeoHorse-4B](https://huggingface.co/TokenRhythm/NeoHorse-Jev-4B) | Noul | 22.09 | 60.18 | 25.67 | 64.32 | 22.08 | 58.87 |
+| 14 | [SII-Decision-4B](https://huggingface.co/jylin001206/SII-Decision-4B-Full) | Noul | 20.11 | 57.85 | 25.46 | 63.76 | 19.05 | 55.21 |
 
 **SetEM** scores the entire answer set. **F1** gives partial credit for overlap between the predicted and correct sets. Both metrics are computed per question. **MN Macro** weights the 13 groups equally, **Dom-Macro** weights the six domains equally, and **Micro** weights each question equally.
 
