@@ -1,17 +1,17 @@
-model,interface,micro_setem_pct,micro_f1_pct,mn_macro_setem_pct,mn_macro_f1_pct,domain_macro_setem_pct,domain_macro_f1_pct
-LingDT-Decision-Fast-1.1,Multi-choice,65.229,83.687,52.90,78.28,53.81,81.62
-LingDT-Decision-4B,Multi-choice,64.742,83.900,53.15,81.32,55.62,82.70
-LingDT-Decision-27B,Multi-choice,64.364,84.347,53.80,81.92,59.96,84.21
-LingDT-Decision-Fast-1.1,Noul,51.365,77.587,43.40,77.49,42.06,77.24
-Cloudflare Clef-27B,Noul,47.592,74.708,43.39,74.98,51.42,77.42
-StartLux-27B,Noul,36.155,69.424,34.71,70.94,43.95,74.35
-d3-27B,Noul,35.820,70.086,33.43,71.49,44.66,75.43
-PPLX-27B,Noul,34.063,67.488,31.85,69.30,43.38,73.93
-d3-mini-4B,Noul,28.928,65.011,27.60,66.57,36.25,70.92
-H2O-4B,Noul,25.642,60.858,25.46,61.36,30.55,66.28
-SII-Decision-27B,Noul,24.939,61.575,25.03,63.49,35.60,69.96
-Kev-9B,Noul,24.577,60.851,25.01,63.13,28.81,66.53
-OpenJev-9B,Noul,23.718,51.571,23.42,52.12,26.35,56.75
-NeoHorse-4B,Noul,22.080,58.866,22.09,60.18,25.67,64.32
-OpenJev-27B-v1.1,Noul,21.502,39.336,23.45,44.21,27.50,45.94
-SII-Decision-4B,Noul,19.048,55.212,20.11,57.85,25.46,63.76
+model,interface,mn_macro_setem_pct,mn_macro_f1_pct,domain_macro_setem_pct,domain_macro_f1_pct,micro_setem_pct,micro_f1_pct
+LingDT-Decision-27B,Multi-choice,53.80,81.92,59.96,84.21,64.364,84.347
+LingDT-Decision-4B,Multi-choice,53.15,81.32,55.62,82.70,64.742,83.900
+LingDT-Decision-Fast-1.1,Multi-choice,52.90,78.28,53.81,81.62,65.229,83.687
+LingDT-Decision-Fast-1.1,Noul,43.40,77.49,42.06,77.24,51.365,77.587
+Cloudflare Clef-27B,Noul,43.39,74.98,51.42,77.42,47.592,74.708
+StartLux-27B,Noul,34.71,70.94,43.95,74.35,36.155,69.424
+d3-27B,Noul,33.43,71.49,44.66,75.43,35.820,70.086
+PPLX-27B,Noul,31.85,69.30,43.38,73.93,34.063,67.488
+d3-mini-4B,Noul,27.60,66.57,36.25,70.92,28.928,65.011
+H2O-4B,Noul,25.46,61.36,30.55,66.28,25.642,60.858
+SII-Decision-27B,Noul,25.03,63.49,35.60,69.96,24.939,61.575
+Kev-9B,Noul,25.01,63.13,28.81,66.53,24.577,60.851
+OpenJev-27B-v1.1,Noul,23.45,44.21,27.50,45.94,21.502,39.336
+OpenJev-9B,Noul,23.42,52.12,26.35,56.75,23.718,51.571
+NeoHorse-4B,Noul,22.09,60.18,25.67,64.32,22.080,58.866
+SII-Decision-4B,Noul,20.11,57.85,25.46,63.76,19.048,55.212
