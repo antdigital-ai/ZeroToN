@@ -6,10 +6,6 @@
 
 [题集](evaluation/questions.jsonl.gz)覆盖 **6 个领域、20 个数据源，共 18,501 道题**。按正确选项数量 *N* 划分，774 道题没有正确项，5,968 道题只有一个正确项，11,759 道题有多个正确项。
 
-## 评测
-
-环境配置、模型推理和评分步骤见[评测指南](inference/README.zh-CN.md)。
-
 ## 排行榜
 
 榜单涵盖 **15 个模型、16 种配置**，按 **MN Macro SetEM** 从高到低排列。该指标先计算 13 个非空 [M/N 分组](#数据分布)各自的整题准确率，再对各组等权平均。分数均为百分比，**粗体**标出各列最高分。
@@ -51,6 +47,10 @@
 [下载原始精度分数表（CSV）](results/v2.3.3.csv) · [查看 12 种推理预设](inference/MODELS.md)
 
 LingDT-Decision-4B、LingDT-Decision-27B、SII-Decision-4B 和 Kev-9B 仅提供榜单成绩。
+
+## 评测
+
+环境配置、模型推理和评分步骤见[评测指南](inference/README.zh-CN.md)。
 
 ## 数据分布
 

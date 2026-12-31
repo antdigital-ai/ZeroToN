@@ -6,10 +6,6 @@
 
 The [dataset](evaluation/questions.jsonl.gz) contains **18,501 questions from 20 sources across six domains**. The number of correct options *N* varies. There are 774 questions with no correct option, 5,968 with one and 11,759 with two or more.
 
-## Evaluation
-
-For evaluation instructions, including environment setup, model inference and scoring, see the [Evaluation Guide](inference/README.md).
-
 ## Leaderboard
 
 The leaderboard ranks **16 configurations across 15 models** by **MN Macro SetEM**. This metric averages exact-match accuracy across the 13 nonempty [M/N groups](#dataset-distribution), giving each group equal weight. All scores are percentages.
@@ -51,6 +47,10 @@ Both runs use the same weights. Differences are computed before rounding.
 [Download scores at source precision (CSV)](results/v2.3.3.csv) · [View 12 inference presets](inference/MODELS.md)
 
 LingDT-Decision-4B, LingDT-Decision-27B, SII-Decision-4B and Kev-9B have leaderboard results only.
+
+## Evaluation
+
+For evaluation instructions, including environment setup, model inference and scoring, see the [Evaluation Guide](inference/README.md).
 
 ## Dataset distribution
 
