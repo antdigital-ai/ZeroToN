@@ -12,28 +12,45 @@
 
 ## 排行榜
 
-**SetEM（%）** 表示整题准确率。预测集合与金标完全相同才算正确，选项顺序不影响得分。榜单按 **MN Macro** 降序排列，该指标对 [数据分布](#数据分布)表中 13 个非空的 M、N 分组等权平均。**Micro** 对每道题等权，**Domain Macro** 对每个领域等权。
+主指标 **Micro SetEM** 是整题准确率。预测集合与金标完全相同才算正确，选项顺序不影响得分。下表按 Micro SetEM 从高到低排列，涵盖 **15 个模型、16 种配置**。分数均为百分比，**粗体**标出各列最高分。
 
-| 排名 | 模型 | 推理方式 | MN Macro | Micro | Domain Macro |
-| ---: | :--- | :--- | ---: | ---: | ---: |
-| 1 | [LingDT-Decision-Fast-1.1](https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1)<br><a href="https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1"><img height="16" alt="Hugging Face" src="https://img.shields.io/badge/Hugging_Face-E6B422?style=flat-square&amp;logo=huggingface&amp;logoColor=white"></a> <a href="https://www.modelscope.cn/collections/antdigital/LingDT-Decision-Fast-11"><img height="16" alt="ModelScope" src="https://img.shields.io/badge/ModelScope-624AFF?style=flat-square&amp;logo=modelscope&amp;logoColor=white"></a> <a href="https://openrouter.ai/antdigital"><img height="16" alt="OpenRouter · Ant Digital" src="https://img.shields.io/badge/OpenRouter-Ant_Digital-242424?style=flat-square&amp;logo=openrouter&amp;logoColor=white"></a> <a href="https://maas.antdigital.com/models/modelservice-1795057387430001240"><img height="16" alt="DTMaaS" src="https://img.shields.io/badge/DTMaaS-1562DD?style=flat-square"></a> | RSP-MAP | **52.90** | 65.229 | 53.81 |
-| 2 | [LingDT-Decision-Fast-1.1](https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1) | MIS | **43.40** | 51.365 | 42.06 |
-| 3 | [Cloudflare Clef-27B](https://huggingface.co/Cloudflare/clef) | Joint Schema | **43.39** | 47.592 | 51.42 |
-| 4 | [StartLux-27B](https://github.com/StartLuxLabs/StartLux-Decision/blob/main/v1/README.md) | MIS | **34.71** | 36.155 | 43.95 |
-| 5 | [d3-27B](https://huggingface.co/vllm-sr/d3) | Bidirectional | **33.43** | 35.820 | 44.66 |
-| 6 | [PPLX-27B](https://huggingface.co/perplexity-ai/pplx-decider-v1.1-27b) | Bidirectional | **31.85** | 34.063 | 43.38 |
-| 7 | [d3-mini-4B](https://huggingface.co/vllm-sr/d3-mini) | Bidirectional | **27.60** | 28.928 | 36.25 |
-| 8 | [H2O-4B](https://huggingface.co/h2oai/h2o-lightning-4b) | Bidirectional | **25.46** | 25.642 | 30.55 |
-| 9 | [SII-Decision-27B](https://huggingface.co/jylin001206/SII-Decision-27B-Full) | MIS | **25.03** | 24.939 | 35.60 |
-| 10 | [Kev-9B](https://huggingface.co/jaredpalmer/kev-9b) | MIS | **25.01** | 24.577 | 28.81 |
-| 11 | [OpenJev-27B-v1.1](https://huggingface.co/ZefanCai/Open-Jev-27B-v1.1) | MIS | **23.45** | 21.502 | 27.50 |
-| 12 | [OpenJev-9B](https://huggingface.co/ZefanCai/Open-Jev-9B) | MIS | **23.42** | 23.718 | 26.35 |
-| 13 | [NeoHorse-4B](https://huggingface.co/TokenRhythm/NeoHorse-Jev-4B) | MIS | **22.09** | 22.080 | 25.67 |
-| 14 | [SII-Decision-4B](https://huggingface.co/jylin001206/SII-Decision-4B-Full) | MIS | **20.11** | 19.048 | 25.46 |
+| 排名 | 模型 | 接口 | Micro SetEM | Micro F1 | MN Macro SetEM | MN Macro F1 | Dom-Macro SetEM | Dom-Macro F1 |
+| ---: | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | [LingDT-Decision-Fast-1.1](https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1)<br><a href="https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1"><img height="16" alt="Hugging Face" src="https://img.shields.io/badge/Hugging_Face-E6B422?style=flat-square&amp;logo=huggingface&amp;logoColor=white"></a> <a href="https://www.modelscope.cn/collections/antdigital/LingDT-Decision-Fast-11"><img height="16" alt="ModelScope" src="https://img.shields.io/badge/ModelScope-624AFF?style=flat-square&amp;logo=modelscope&amp;logoColor=white"></a> <a href="https://openrouter.ai/antdigital"><img height="16" alt="OpenRouter · Ant Digital" src="https://img.shields.io/badge/OpenRouter-Ant_Digital-242424?style=flat-square&amp;logo=openrouter&amp;logoColor=white"></a> <a href="https://maas.antdigital.com/models/modelservice-1795057387430001240"><img height="16" alt="DTMaaS" src="https://img.shields.io/badge/DTMaaS-1562DD?style=flat-square"></a> | Multi-choice | **65.23** | 83.69 | 52.90 | 78.28 | 53.81 | 81.62 |
+| 2 | LingDT-Decision-4B | Multi-choice | 64.74 | 83.90 | 53.15 | 81.32 | 55.62 | 82.70 |
+| 3 | LingDT-Decision-27B | Multi-choice | 64.36 | **84.35** | **53.80** | **81.92** | **59.96** | **84.21** |
+| 4 | [LingDT-Decision-Fast-1.1](https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1) | Noul | 51.37 | 77.59 | 43.40 | 77.49 | 42.06 | 77.24 |
+| 5 | [Cloudflare Clef-27B](https://huggingface.co/Cloudflare/clef) | Noul | 47.59 | 74.71 | 43.39 | 74.98 | 51.42 | 77.42 |
+| 6 | [StartLux-27B](https://github.com/StartLuxLabs/StartLux-Decision/blob/main/v1/README.md) | Noul | 36.16 | 69.42 | 34.71 | 70.94 | 43.95 | 74.35 |
+| 7 | [d3-27B](https://huggingface.co/vllm-sr/d3) | Noul | 35.82 | 70.09 | 33.43 | 71.49 | 44.66 | 75.43 |
+| 8 | [PPLX-27B](https://huggingface.co/perplexity-ai/pplx-decider-v1.1-27b) | Noul | 34.06 | 67.49 | 31.85 | 69.30 | 43.38 | 73.93 |
+| 9 | [d3-mini-4B](https://huggingface.co/vllm-sr/d3-mini) | Noul | 28.93 | 65.01 | 27.60 | 66.57 | 36.25 | 70.92 |
+| 10 | [H2O-4B](https://huggingface.co/h2oai/h2o-lightning-4b) | Noul | 25.64 | 60.86 | 25.46 | 61.36 | 30.55 | 66.28 |
+| 11 | [SII-Decision-27B](https://huggingface.co/jylin001206/SII-Decision-27B-Full) | Noul | 24.94 | 61.58 | 25.03 | 63.49 | 35.60 | 69.96 |
+| 12 | [Kev-9B](https://huggingface.co/jaredpalmer/kev-9b) | Noul | 24.58 | 60.85 | 25.01 | 63.13 | 28.81 | 66.53 |
+| 13 | [OpenJev-9B](https://huggingface.co/ZefanCai/Open-Jev-9B) | Noul | 23.72 | 51.57 | 23.42 | 52.12 | 26.35 | 56.75 |
+| 14 | [NeoHorse-4B](https://huggingface.co/TokenRhythm/NeoHorse-Jev-4B) | Noul | 22.08 | 58.87 | 22.09 | 60.18 | 25.67 | 64.32 |
+| 15 | [OpenJev-27B-v1.1](https://huggingface.co/ZefanCai/Open-Jev-27B-v1.1) | Noul | 21.50 | 39.34 | 23.45 | 44.21 | 27.50 | 45.94 |
+| 16 | [SII-Decision-4B](https://huggingface.co/jylin001206/SII-Decision-4B-Full) | Noul | 19.05 | 55.21 | 20.11 | 57.85 | 25.46 | 63.76 |
 
-RSP-MAP 和 Joint Schema 同时看到全部选项。MIS 和双向编码模型逐项独立判断，仅在选项为真的概率大于 0.5 时选入。LingDT 两行使用同一份权重。
+**SetEM** 衡量整题是否完全正确，**F1** 根据预测集合与金标的重合程度给分。两项指标都先逐题计算。**Micro** 对每道题等权，**MN Macro** 对 13 个非空的 [M/N 分组](#数据分布)等权，**Dom-Macro** 对 6 个领域等权。
 
-榜单中的 14 种配置有 12 种提供了[推理预设](inference/MODELS.md)，SII-Decision-4B 和 Kev-9B 仅提供成绩。[SetEM 与 F1 分数表（CSV，%）](results/v2.3.3.csv)。
+**Multi-choice** 通过 RSP-MAP 联合选择答案集合。**Noul** 为每个选项输出是或否。Cloudflare Clef-27B 使用联合多字段接口（Joint Schema），其余 Noul 配置独立判断每个选项，选中概率大于 0.5 的选项。
+
+<details>
+<summary>LingDT-Decision-Fast-1.1 · Multi-choice 相对 Noul 的提升（百分点）</summary>
+
+两次评测使用同一份权重，先计算差值，再四舍五入。
+
+| Micro SetEM | Micro F1 | MN Macro SetEM | MN Macro F1 | Dom-Macro SetEM | Dom-Macro F1 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| +13.86 | +6.10 | +9.50 | +0.79 | +11.75 | +4.38 |
+
+</details>
+
+[下载原始精度分数表（CSV）](results/v2.3.3.csv) · [查看 12 种推理预设](inference/MODELS.md)
+
+LingDT-Decision-4B、LingDT-Decision-27B、SII-Decision-4B 和 Kev-9B 仅提供榜单成绩。
 
 ## 数据分布
 
