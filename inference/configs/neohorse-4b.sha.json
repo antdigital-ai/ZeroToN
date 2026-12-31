@@ -1,0 +1,10 @@
+{
+  "backbone/config.json": "6f762181a567b2999e6be3819aba8eb14776dd5856dbc2a551aeb7eaaeea383d",
+  "backbone/model-00001-of-00003.safetensors": "7d1adbb748ff60a91b3b6ffba1ff70bfcab855ff2b8cf5e33f9c6bc1ff13cb7e",
+  "backbone/model-00002-of-00003.safetensors": "c37c278c3977b16b7358421a10b5805615a0f393f19f56b540644dded4d0e6c3",
+  "backbone/model-00003-of-00003.safetensors": "475b9a4b012cc888da1d6575746d2b329a944a6107f8e20b1dcb83b116bf1b1d",
+  "backbone/model.safetensors.index.json": "5c881b4f2ae4b9600d2a7d68a84d4a0dc3c62e6974c601dd281c9e61a3c3da7c",
+  "backbone/tokenizer.json": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523",
+  "backbone/tokenizer_config.json": "bee8eba30f0eb4af73c0fe2cd06d0f89b657d7819941c438157ec42f7c80ea87",
+  "pointer_head.safetensors": "467ae48977b5c4bf87dd1db29021199e0c3401c52c5b57a1eccde679c0bade26"
+}

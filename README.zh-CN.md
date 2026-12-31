@@ -2,35 +2,72 @@
 
 <p align="center"><a href="./README.md">English</a> · 简体中文 · <a href="https://huggingface.co/datasets/antdigital-ai/ZeroToN">Hugging Face</a></p>
 
-**给定一组候选项，哪些符合要求？可能一个也没有，也可能有多个。**
+**ZeroToN-Bench v2.3.3** 测试模型在不知道正确选项数量时，能否选出全部正确项，同时排除错误项。每道题提供背景材料、题干和 *M* 个候选项，模型需要提交一组选项 ID。
 
-ZeroToN 是一个多选决策数据集，收录 **12,128 道题**，覆盖 **19 个数据来源、6 类任务**。每题提供上下文、问题和 *M* 个候选项。正确答案的数量 *N* 随题目变化，使用时不向模型提供。
+[题集](evaluation/questions.jsonl.gz)覆盖 **6 个领域、20 个数据源，共 18,501 道题**。按正确选项数量 *N* 划分，774 道题没有正确项，5,968 道题只有一个正确项，11,759 道题有多个正确项。
 
-| 答案类型 | 题数 | 占比 | 示例答案 |
-| :--- | ---: | ---: | :--- |
-| Zero · 无匹配项 | 873 | 7.20% | `[]` |
-| One · 恰好一项 | 3,117 | 25.70% | `["O001"]` |
-| Many · 两项及以上 | 8,138 | 67.10% | `["O001", "O002"]` |
+## 评测
+
+环境配置、模型推理和评分步骤见[评测指南](inference/README.zh-CN.md)。
+
+## 排行榜
+
+**SetEM（%）** 表示整题准确率。预测集合与金标完全相同才算正确，选项顺序不影响得分。榜单按 **MN Macro** 降序排列，该指标对 [数据分布](#数据分布)表中 13 个非空的 M、N 分组等权平均。**Micro** 对每道题等权，**Domain Macro** 对每个领域等权。
+
+| 排名 | 模型 | 推理方式 | MN Macro | Micro | Domain Macro |
+| ---: | :--- | :--- | ---: | ---: | ---: |
+| 1 | [LingDT-Decision-Fast-1.1](https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1)<br><a href="https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1"><img height="16" alt="Hugging Face" src="https://img.shields.io/badge/Hugging_Face-E6B422?style=flat-square&amp;logo=huggingface&amp;logoColor=white"></a> <a href="https://www.modelscope.cn/collections/antdigital/LingDT-Decision-Fast-11"><img height="16" alt="ModelScope" src="https://img.shields.io/badge/ModelScope-624AFF?style=flat-square&amp;logo=modelscope&amp;logoColor=white"></a> <a href="https://openrouter.ai/antdigital"><img height="16" alt="OpenRouter · Ant Digital" src="https://img.shields.io/badge/OpenRouter-Ant_Digital-242424?style=flat-square&amp;logo=openrouter&amp;logoColor=white"></a> <a href="https://maas.antdigital.com/models/modelservice-1795057387430001240"><img height="16" alt="DTMaaS" src="https://img.shields.io/badge/DTMaaS-1562DD?style=flat-square"></a> | RSP-MAP | **52.90** | 65.229 | 53.81 |
+| 2 | [LingDT-Decision-Fast-1.1](https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1) | MIS | **43.40** | 51.365 | 42.06 |
+| 3 | [Cloudflare Clef-27B](https://huggingface.co/Cloudflare/clef) | Joint Schema | **43.39** | 47.592 | 51.42 |
+| 4 | [StartLux-27B](https://github.com/StartLuxLabs/StartLux-Decision/blob/main/v1/README.md) | MIS | **34.71** | 36.155 | 43.95 |
+| 5 | [d3-27B](https://huggingface.co/vllm-sr/d3) | Bidirectional | **33.43** | 35.820 | 44.66 |
+| 6 | [PPLX-27B](https://huggingface.co/perplexity-ai/pplx-decider-v1.1-27b) | Bidirectional | **31.85** | 34.063 | 43.38 |
+| 7 | [d3-mini-4B](https://huggingface.co/vllm-sr/d3-mini) | Bidirectional | **27.60** | 28.928 | 36.25 |
+| 8 | [H2O-4B](https://huggingface.co/h2oai/h2o-lightning-4b) | Bidirectional | **25.46** | 25.642 | 30.55 |
+| 9 | [SII-Decision-27B](https://huggingface.co/jylin001206/SII-Decision-27B-Full) | MIS | **25.03** | 24.939 | 35.60 |
+| 10 | [Kev-9B](https://huggingface.co/jaredpalmer/kev-9b) | MIS | **25.01** | 24.577 | 28.81 |
+| 11 | [OpenJev-27B-v1.1](https://huggingface.co/ZefanCai/Open-Jev-27B-v1.1) | MIS | **23.45** | 21.502 | 27.50 |
+| 12 | [OpenJev-9B](https://huggingface.co/ZefanCai/Open-Jev-9B) | MIS | **23.42** | 23.718 | 26.35 |
+| 13 | [NeoHorse-4B](https://huggingface.co/TokenRhythm/NeoHorse-Jev-4B) | MIS | **22.09** | 22.080 | 25.67 |
+| 14 | [SII-Decision-4B](https://huggingface.co/jylin001206/SII-Decision-4B-Full) | MIS | **20.11** | 19.048 | 25.46 |
+
+RSP-MAP 和 Joint Schema 同时看到全部选项。MIS 和双向编码模型逐项独立判断，仅在选项为真的概率大于 0.5 时选入。LingDT 两行使用同一份权重。
+
+榜单中的 14 种配置有 12 种提供了[推理预设](inference/MODELS.md)，SII-Decision-4B 和 Kev-9B 仅提供成绩。[SetEM 与 F1 分数表（CSV，%）](results/v2.3.3.csv)。
+
+## 数据分布
+
+| 领域 | 题数 | 来源 |
+| :--- | ---: | :--- |
+| 意图识别 | 7,192 | BlendX (ATIS, Banking77, CLINC150, SNIPS) |
+| 情绪 | 4,462 | BRIGHTER-EN, GoEmotions |
+| 问答与事实判断 | 2,578 | SATA, MultiRC, TruthfulQA-MC2 |
+| 安全与价值观 | 2,550 | Jigsaw, ValueEval |
+| 法律 | 1,260 | EURLEX, Unfair-ToS, ECtHR-A, ECtHR-B, CUAD |
+| 对话、生物医学与购物 | 459 | SGD, MultiWOZ 2.2, PubMed-MeSH, Amazon ESCI-US |
+
+| M | N = 0 | N = 1 | N = 2–3 | N ≥ 4 | 合计 |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| 2–8 | 774 | 2,257 | 4,789 | 599 | 8,419 |
+| 9–20 | 0 | 604 | 1,377 | 856 | 2,837 |
+| 21–64 | 0 | 1,955 | 462 | 109 | 2,526 |
+| ≥ 65 | 0 | 1,152 | 3,235 | 332 | 4,719 |
+| 合计 | 774 | 5,968 | 9,863 | 1,896 | 18,501 |
+
+774 道空集题的候选数均不超过 8。题集未覆盖长候选列表下的空集判断。
 
 ## 加载数据
 
-Hugging Face 上的全部题目位于一个名为 `test` 的分片中。用于基准评测时，请将该分片作为保留集，避免用其中的答案训练模型或调整提示词和阈值。
-
-```bash
-pip install datasets
-```
+在仓库根目录运行以下代码。题目和金标分开存储，通过 `id` 关联。请勿将金标用于提示词、训练或阈值调优。
 
 ```python
-from datasets import load_dataset
+import gzip
+import json
 
-data = load_dataset("antdigital-ai/ZeroToN", split="test")
-print(data.num_rows)
-print(data.column_names)
-
-row = data[0]
-inputs = {key: row[key] for key in ("context", "question", "choices")}
-print(inputs["question"])
-print(inputs["choices"][:3])
+with gzip.open("evaluation/questions.jsonl.gz", "rt", encoding="utf-8") as f:
+    row = json.loads(next(f))
+print(row["question"])
+print([option["text"] for option in row["choices"][:3]])
 ```
 
 ## 数据示例
@@ -70,62 +107,6 @@ print(inputs["choices"][:3])
 | `source` | 字符串 | 上游数据来源标识 |
 
 仅将 **`context`、`question` 和 `choices`** 作为模型输入。候选 ID 只在当前题内有效，不能跨题复用其含义。其余字段用于数据管理、标注核对或分组分析。
-
-## 任务与来源
-
-| 任务 | 题数 | 数据来源 |
-| :--- | ---: | :--- |
-| 意图识别与路由 | 6,398 | BlendX（CLINC150、SNIPS、Banking77、ATIS） |
-| 情感理解与内容安全 | 2,776 | BRIGHTER-EN、GoEmotions、Jigsaw |
-| 阅读理解与推理 | 1,596 | SATA、MultiRC、TruthfulQA-MC2、ValueEval |
-| 法律与医学 | 790 | Unfair-ToS、ECtHR-B、EURLEX、CUAD、PubMed-MeSH |
-| 对话状态追踪 | 510 | SGD、MultiWOZ |
-| 商品匹配与检索 | 58 | Amazon ESCI |
-
-各来源的原始记录经过统一格式转换、质量筛查和必要的标注修订。数据以英语为主。
-
-## 候选数量与答案数量分布
-
-![候选数量与答案数量的联合分布](assets/zeroton/analysis.svg)
-
-<details>
-<summary>查看完整题量表</summary>
-
-| M | N = 0 | N = 1 | N = 2–3 | N ≥ 4 | 合计 |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| 2–8 | 873 | 1,203 | 3,093 | 474 | 5,643 |
-| 9–20 | 0 | 163 | 946 | 492 | 1,601 |
-| 21–64 | 0 | 759 | 193 | 50 | 1,002 |
-| ≥ 65 | 0 | 992 | 2,762 | 128 | 3,882 |
-| **合计** | **873** | **3,117** | **6,994** | **1,144** | **12,128** |
-
-</details>
-
-**覆盖范围。** 全部 873 道空集题都只有 2–8 个候选项，因此无法用本数据集判断模型在更大候选池中返回空集的能力。意图识别与路由占全部题目的 52.75%，跨任务比较时应考虑来源分布差异。
-
-## 排行榜
-
-集合精确匹配（SetEM）要求预测的选项 ID 集合与标准答案完全一致，顺序不限。**MN Macro** 对上表中 13 个非空分组的准确率取算术平均。**Micro** 对全部 12,128 道题等权计分。
-
-| 排名 | 模型 | MN Macro (%) | Micro (%) |
-| ---: | :--- | ---: | ---: |
-| 1 | [d3](https://huggingface.co/vllm-sr/d3) | **65.43** | 73.91 |
-| 2 | [pplx-decider-v1.1-27b](https://huggingface.co/perplexity-ai/pplx-decider-v1.1-27b) | **65.29** | 71.98 |
-| 3 | [StartLux-Decision-v1-27B](https://github.com/StartLuxLabs/StartLux-Decision/blob/main/v1/README.md) | **64.27** | 71.10 |
-| 4 | [Qwen3.8-Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) | **59.91** | 68.53 |
-| 5 | [LingDT-Decision-Fast-1.1](https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1) (总参数 7.9B，每个 token 约激活 1.3B)<br><a href="https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1"><img height="16" alt="Hugging Face" src="https://img.shields.io/badge/Hugging_Face-E6B422?style=flat-square&amp;logo=huggingface&amp;logoColor=white"></a> <a href="https://www.modelscope.cn/collections/antdigital/LingDT-Decision-Fast-11"><img height="16" alt="ModelScope" src="https://img.shields.io/badge/ModelScope-624AFF?style=flat-square&amp;logo=modelscope&amp;logoColor=white"></a> <a href="https://openrouter.ai/antdigital"><img height="16" alt="OpenRouter · Ant Digital" src="https://img.shields.io/badge/OpenRouter-Ant_Digital-242424?style=flat-square&amp;logo=openrouter&amp;logoColor=white"></a> <a href="https://maas.antdigital.com/models/modelservice-1795057387430001240"><img height="16" alt="DTMaaS" src="https://img.shields.io/badge/DTMaaS-1562DD?style=flat-square"></a> | **59.80** | 78.01 |
-| 6 | [Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B) | **55.92** | 63.33 |
-| 7 | [d3-mini](https://huggingface.co/vllm-sr/d3-mini) | **54.39** | 60.02 |
-| 8 | [h2o-lightning-4b](https://huggingface.co/h2oai/h2o-lightning-4b) | **47.94** | 48.55 |
-| 9 | [SII-Decision-27B](https://huggingface.co/jylin001206/SII-Decision-27B-Full) | **47.55** | 53.34 |
-| 10 | [NeoHorse-Jev-4B](https://huggingface.co/TokenRhythm/NeoHorse-Jev-4B) | **40.34** | 42.49 |
-| 11 | [kev-9b](https://huggingface.co/jaredpalmer/kev-9b) | **40.32** | 40.82 |
-| 12 | [clef](https://huggingface.co/Cloudflare/clef) | **39.48** | 43.52 |
-| 13 | [SII-Decision-4B](https://huggingface.co/jylin001206/SII-Decision-4B-Full) | **38.98** | 37.59 |
-| 14 | [Open-Jev-9B](https://huggingface.co/ZefanCai/Open-Jev-9B) | **28.14** | 28.45 |
-| 15 | [Open-Jev-27B-v1.1](https://huggingface.co/ZefanCai/Open-Jev-27B-v1.1) | **16.66** | 15.27 |
-| 16 | [Lev-1.4B](https://huggingface.co/songdj/Lev-1.4B) | **13.67** | 15.56 |
-| 17 | [Lev-2.6B](https://huggingface.co/songdj/Lev-2.6B) | **3.76** | 5.38 |
 
 ## 数据使用注意事项
 

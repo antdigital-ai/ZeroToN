@@ -2,35 +2,72 @@
 
 <p align="center">English · <a href="./README.zh-CN.md">简体中文</a> · <a href="https://huggingface.co/datasets/antdigital-ai/ZeroToN">Hugging Face</a></p>
 
-**Which options apply? The answer can be none, one, or many.**
+**ZeroToN-Bench v2.3.3** tests whether models can select every correct option and exclude every incorrect one without knowing how many answers to choose. Each question provides a context, an instruction and *M* options. The model returns a set of option IDs.
 
-ZeroToN is a multi-select decision dataset with **12,128 examples** from **19 sources** across **six task families**. Each example supplies a context, a question, and *M* candidate options. The number of correct options *N* varies by example and is hidden from the model.
+The [dataset](evaluation/questions.jsonl.gz) contains **18,501 questions from 20 sources across six domains**. The number of correct options *N* varies. There are 774 questions with no correct option, 5,968 with one and 11,759 with two or more.
 
-| Answer set | Examples | Share | Example IDs |
-| :--- | ---: | ---: | :--- |
-| Zero · No match | 873 | 7.20% | `[]` |
-| One · Exactly one match | 3,117 | 25.70% | `["O001"]` |
-| Many · Two or more matches | 8,138 | 67.10% | `["O001", "O002"]` |
+## Evaluation
+
+For evaluation instructions, including environment setup, model inference and scoring, see the [Evaluation Guide](inference/README.md).
+
+## Leaderboard
+
+**SetEM (%)** measures how often the predicted set exactly matches the answer key, regardless of order. The leaderboard ranks configurations by **MN Macro**, the average SetEM across the 13 nonempty cells in the [dataset distribution](#dataset-distribution) table. **Micro** gives each question equal weight. **Domain Macro** gives each domain equal weight.
+
+| Rank | Model | Inference | MN Macro | Micro | Domain Macro |
+| ---: | :--- | :--- | ---: | ---: | ---: |
+| 1 | [LingDT-Decision-Fast-1.1](https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1)<br><a href="https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1"><img height="16" alt="Hugging Face" src="https://img.shields.io/badge/Hugging_Face-E6B422?style=flat-square&amp;logo=huggingface&amp;logoColor=white"></a> <a href="https://www.modelscope.cn/collections/antdigital/LingDT-Decision-Fast-11"><img height="16" alt="ModelScope" src="https://img.shields.io/badge/ModelScope-624AFF?style=flat-square&amp;logo=modelscope&amp;logoColor=white"></a> <a href="https://openrouter.ai/antdigital"><img height="16" alt="OpenRouter · Ant Digital" src="https://img.shields.io/badge/OpenRouter-Ant_Digital-242424?style=flat-square&amp;logo=openrouter&amp;logoColor=white"></a> <a href="https://maas.antdigital.com/models/modelservice-1795057387430001240"><img height="16" alt="DTMaaS" src="https://img.shields.io/badge/DTMaaS-1562DD?style=flat-square"></a> | RSP-MAP | **52.90** | 65.229 | 53.81 |
+| 2 | [LingDT-Decision-Fast-1.1](https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1) | MIS | **43.40** | 51.365 | 42.06 |
+| 3 | [Cloudflare Clef-27B](https://huggingface.co/Cloudflare/clef) | Joint Schema | **43.39** | 47.592 | 51.42 |
+| 4 | [StartLux-27B](https://github.com/StartLuxLabs/StartLux-Decision/blob/main/v1/README.md) | MIS | **34.71** | 36.155 | 43.95 |
+| 5 | [d3-27B](https://huggingface.co/vllm-sr/d3) | Bidirectional | **33.43** | 35.820 | 44.66 |
+| 6 | [PPLX-27B](https://huggingface.co/perplexity-ai/pplx-decider-v1.1-27b) | Bidirectional | **31.85** | 34.063 | 43.38 |
+| 7 | [d3-mini-4B](https://huggingface.co/vllm-sr/d3-mini) | Bidirectional | **27.60** | 28.928 | 36.25 |
+| 8 | [H2O-4B](https://huggingface.co/h2oai/h2o-lightning-4b) | Bidirectional | **25.46** | 25.642 | 30.55 |
+| 9 | [SII-Decision-27B](https://huggingface.co/jylin001206/SII-Decision-27B-Full) | MIS | **25.03** | 24.939 | 35.60 |
+| 10 | [Kev-9B](https://huggingface.co/jaredpalmer/kev-9b) | MIS | **25.01** | 24.577 | 28.81 |
+| 11 | [OpenJev-27B-v1.1](https://huggingface.co/ZefanCai/Open-Jev-27B-v1.1) | MIS | **23.45** | 21.502 | 27.50 |
+| 12 | [OpenJev-9B](https://huggingface.co/ZefanCai/Open-Jev-9B) | MIS | **23.42** | 23.718 | 26.35 |
+| 13 | [NeoHorse-4B](https://huggingface.co/TokenRhythm/NeoHorse-Jev-4B) | MIS | **22.09** | 22.080 | 25.67 |
+| 14 | [SII-Decision-4B](https://huggingface.co/jylin001206/SII-Decision-4B-Full) | MIS | **20.11** | 19.048 | 25.46 |
+
+RSP-MAP and Joint Schema see all options together. MIS and bidirectional models judge one option at a time and select it when its probability of being true exceeds 0.5. The two LingDT rows use the same weights.
+
+The [inference presets](inference/MODELS.md) cover 12 of the 14 rows. SII-Decision-4B and Kev-9B have scores only. [SetEM and F1 scores (CSV, %)](results/v2.3.3.csv).
+
+## Dataset distribution
+
+| Domain | Questions | Sources |
+| :--- | ---: | :--- |
+| Intent detection | 7,192 | BlendX (ATIS, Banking77, CLINC150, SNIPS) |
+| Emotion | 4,462 | BRIGHTER-EN, GoEmotions |
+| QA & Truth | 2,578 | SATA, MultiRC, TruthfulQA-MC2 |
+| Safety & Values | 2,550 | Jigsaw, ValueEval |
+| Legal | 1,260 | EURLEX, Unfair-ToS, ECtHR-A, ECtHR-B, CUAD |
+| Dialogue, biomedicine & shopping | 459 | SGD, MultiWOZ 2.2, PubMed-MeSH, Amazon ESCI-US |
+
+| M | N = 0 | N = 1 | N = 2–3 | N ≥ 4 | Total |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| 2–8 | 774 | 2,257 | 4,789 | 599 | 8,419 |
+| 9–20 | 0 | 604 | 1,377 | 856 | 2,837 |
+| 21–64 | 0 | 1,955 | 462 | 109 | 2,526 |
+| ≥ 65 | 0 | 1,152 | 3,235 | 332 | 4,719 |
+| Total | 774 | 5,968 | 9,863 | 1,896 | 18,501 |
+
+All 774 empty sets occur in questions with at most eight candidates. The benchmark does not test empty-set detection on longer lists.
 
 ## Load the dataset
 
-The Hub lists all examples under a single split named `test`. For benchmark evaluation, treat this split as held-out data. Avoid training on its labels or using them to tune prompts or thresholds.
-
-```bash
-pip install datasets
-```
+Run this from the repository root. Match questions and answer keys by `id`. Keep answer keys out of prompts, training and threshold tuning.
 
 ```python
-from datasets import load_dataset
+import gzip
+import json
 
-data = load_dataset("antdigital-ai/ZeroToN", split="test")
-print(data.num_rows)
-print(data.column_names)
-
-row = data[0]
-inputs = {key: row[key] for key in ("context", "question", "choices")}
-print(inputs["question"])
-print(inputs["choices"][:3])
+with gzip.open("evaluation/questions.jsonl.gz", "rt", encoding="utf-8") as f:
+    row = json.loads(next(f))
+print(row["question"])
+print([option["text"] for option in row["choices"][:3]])
 ```
 
 ## Example
@@ -70,62 +107,6 @@ With the same candidates, “Play this song” maps to `["O001"]`. “Set an ala
 | `source` | string | Upstream dataset identifier |
 
 Use only **`context`, `question`, and `choices`** as model inputs. Choice IDs are local to each example. Reserve all other fields for record matching, annotation checks, or analysis.
-
-## Tasks and sources
-
-| Task family | Examples | Sources |
-| :--- | ---: | :--- |
-| Intent recognition and routing | 6,398 | BlendX (CLINC150, SNIPS, Banking77, ATIS) |
-| Emotion and content safety | 2,776 | BRIGHTER-EN, GoEmotions, Jigsaw |
-| Reading comprehension and reasoning | 1,596 | SATA, MultiRC, TruthfulQA-MC2, ValueEval |
-| Legal and medical decisions | 790 | Unfair-ToS, ECtHR-B, EURLEX, CUAD, PubMed-MeSH |
-| Dialogue state tracking | 510 | SGD, MultiWOZ |
-| Product matching and retrieval | 58 | Amazon ESCI |
-
-We converted the source records to a shared schema, screened examples for quality, and revised annotations where needed. The data is predominantly in English.
-
-## Candidate and answer counts
-
-![Candidate and answer counts](assets/zeroton/analysis.svg)
-
-<details>
-<summary>View counts as a table</summary>
-
-| M | N = 0 | N = 1 | N = 2–3 | N ≥ 4 | Total |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| 2–8 | 873 | 1,203 | 3,093 | 474 | 5,643 |
-| 9–20 | 0 | 163 | 946 | 492 | 1,601 |
-| 21–64 | 0 | 759 | 193 | 50 | 1,002 |
-| ≥ 65 | 0 | 992 | 2,762 | 128 | 3,882 |
-| **Total** | **873** | **3,117** | **6,994** | **1,144** | **12,128** |
-
-</details>
-
-**Coverage limits.** All 873 empty sets occur with 2–8 candidates. This dataset cannot establish how well a model identifies empty sets in larger pools. Intent recognition and routing account for 52.75% of examples, so consider the source mix when comparing tasks.
-
-## Leaderboard
-
-Set exact match (SetEM) requires the predicted and correct sets of choice IDs to match exactly, regardless of order. **MN Macro** averages SetEM equally across the 13 nonempty cells in the table above. **Micro** weights all 12,128 examples equally.
-
-| Rank | Model | MN Macro (%) | Micro (%) |
-| ---: | :--- | ---: | ---: |
-| 1 | [d3](https://huggingface.co/vllm-sr/d3) | **65.43** | 73.91 |
-| 2 | [pplx-decider-v1.1-27b](https://huggingface.co/perplexity-ai/pplx-decider-v1.1-27b) | **65.29** | 71.98 |
-| 3 | [StartLux-Decision-v1-27B](https://github.com/StartLuxLabs/StartLux-Decision/blob/main/v1/README.md) | **64.27** | 71.10 |
-| 4 | [Qwen3.8-Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) | **59.91** | 68.53 |
-| 5 | [LingDT-Decision-Fast-1.1](https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1) (7.9B total, ≈1.3B active per token)<br><a href="https://huggingface.co/antdigital-ai/LingDT-Decision-Fast-1.1"><img height="16" alt="Hugging Face" src="https://img.shields.io/badge/Hugging_Face-E6B422?style=flat-square&amp;logo=huggingface&amp;logoColor=white"></a> <a href="https://www.modelscope.cn/collections/antdigital/LingDT-Decision-Fast-11"><img height="16" alt="ModelScope" src="https://img.shields.io/badge/ModelScope-624AFF?style=flat-square&amp;logo=modelscope&amp;logoColor=white"></a> <a href="https://openrouter.ai/antdigital"><img height="16" alt="OpenRouter · Ant Digital" src="https://img.shields.io/badge/OpenRouter-Ant_Digital-242424?style=flat-square&amp;logo=openrouter&amp;logoColor=white"></a> <a href="https://maas.antdigital.com/models/modelservice-1795057387430001240"><img height="16" alt="DTMaaS" src="https://img.shields.io/badge/DTMaaS-1562DD?style=flat-square"></a> | **59.80** | 78.01 |
-| 6 | [Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B) | **55.92** | 63.33 |
-| 7 | [d3-mini](https://huggingface.co/vllm-sr/d3-mini) | **54.39** | 60.02 |
-| 8 | [h2o-lightning-4b](https://huggingface.co/h2oai/h2o-lightning-4b) | **47.94** | 48.55 |
-| 9 | [SII-Decision-27B](https://huggingface.co/jylin001206/SII-Decision-27B-Full) | **47.55** | 53.34 |
-| 10 | [NeoHorse-Jev-4B](https://huggingface.co/TokenRhythm/NeoHorse-Jev-4B) | **40.34** | 42.49 |
-| 11 | [kev-9b](https://huggingface.co/jaredpalmer/kev-9b) | **40.32** | 40.82 |
-| 12 | [clef](https://huggingface.co/Cloudflare/clef) | **39.48** | 43.52 |
-| 13 | [SII-Decision-4B](https://huggingface.co/jylin001206/SII-Decision-4B-Full) | **38.98** | 37.59 |
-| 14 | [Open-Jev-9B](https://huggingface.co/ZefanCai/Open-Jev-9B) | **28.14** | 28.45 |
-| 15 | [Open-Jev-27B-v1.1](https://huggingface.co/ZefanCai/Open-Jev-27B-v1.1) | **16.66** | 15.27 |
-| 16 | [Lev-1.4B](https://huggingface.co/songdj/Lev-1.4B) | **13.67** | 15.56 |
-| 17 | [Lev-2.6B](https://huggingface.co/songdj/Lev-2.6B) | **3.76** | 5.38 |
 
 ## Usage notes
 

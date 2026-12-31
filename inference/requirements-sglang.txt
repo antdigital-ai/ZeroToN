@@ -1,0 +1,8 @@
+sglang==1.0.0
+torch==2.14.1
+triton==3.8.0
+transformers==5.19.0
+tokenizers==0.23.2
+safetensors==0.8.0
+flashinfer-python==0.7.4
+sglang-kernel==0.4.11

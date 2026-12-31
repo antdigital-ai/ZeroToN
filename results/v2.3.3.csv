@@ -1,0 +1,15 @@
+model,method,micro_setem_pct,micro_f1_pct,mn_macro_setem_pct,mn_macro_f1_pct,domain_macro_setem_pct,domain_macro_f1_pct
+LingDT-Decision-Fast-1.1,RSP-MAP,65.229,83.687,52.90,78.28,53.81,81.62
+LingDT-Decision-Fast-1.1,MIS,51.365,77.587,43.40,77.49,42.06,77.24
+Cloudflare Clef-27B,Joint Schema,47.592,74.708,43.39,74.98,51.42,77.42
+StartLux-27B,MIS,36.155,69.424,34.71,70.94,43.95,74.35
+d3-27B,Bidirectional,35.820,70.086,33.43,71.49,44.66,75.43
+PPLX-27B,Bidirectional,34.063,67.488,31.85,69.30,43.38,73.93
+d3-mini-4B,Bidirectional,28.928,65.011,27.60,66.57,36.25,70.92
+H2O-4B,Bidirectional,25.642,60.858,25.46,61.36,30.55,66.28
+SII-Decision-27B,MIS,24.939,61.575,25.03,63.49,35.60,69.96
+Kev-9B,MIS,24.577,60.851,25.01,63.13,28.81,66.53
+OpenJev-27B-v1.1,MIS,21.502,39.336,23.45,44.21,27.50,45.94
+OpenJev-9B,MIS,23.718,51.571,23.42,52.12,26.35,56.75
+NeoHorse-4B,MIS,22.080,58.866,22.09,60.18,25.67,64.32
+SII-Decision-4B,MIS,19.048,55.212,20.11,57.85,25.46,63.76
